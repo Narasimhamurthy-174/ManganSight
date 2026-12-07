@@ -1,371 +1,800 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ManganSight | Decision Support Platform for Manganese Exploration & Production</title>
+  <title>ManganSight | Manganese Exploration & Production Decision Support Platform</title>
   <link rel="stylesheet" href="styles.css">
   <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
-  <!-- Navigation Sidebar -->
-  <aside class="sidebar">
+  <!-- Subtle Floating Tab to Restore Hidden Sidebar -->
+  <div class="sidebar-reopen-tab" id="sidebar-reopen" title="Show navigation panel" role="button" tabindex="0" aria-label="Show sidebar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </div>
+
+  <!-- Navigation Sidebar with Contextual Section Guides -->
+  <aside class="sidebar" id="app-sidebar">
     <div class="brand">
+      <div class="sidebar-toggle-handle" id="sidebar-collapse" title="Hide navigation panel" role="button" tabindex="0" aria-label="Hide sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+          <polyline points="15 15 12 12 15 9"></polyline>
+        </svg>
+      </div>
       <h1>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
           <polyline points="2 17 12 22 22 17"></polyline>
           <polyline points="2 12 12 17 22 12"></polyline>
         </svg>
         ManganSight
       </h1>
-      <p>Manganese Exploration & Production Decision Support Platform</p>
+      <p>Manganese Exploration & Production Intelligence — Balaghat, MP</p>
     </div>
 
     <ul class="nav-menu">
-      <li class="nav-item active" data-view="view-executive">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-        Executive Overview
+      <!-- 0. Welcome & Objectives (Landing Page) -->
+      <li class="nav-group open">
+        <div class="nav-item active" data-view="view-home">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home & Project Objectives
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Inside This Section</div>
+          <ul>
+            <li><strong>Overview:</strong> Why manganese is strategic for Indian steelmaking &amp; MOIL operations.</li>
+            <li><strong>3 Objectives:</strong> Direct interactive links to Reserve Prospectivity, Shortfall Mitigation
+              &amp; Decision Support.</li>
+            <li><strong>User Paths:</strong> Tailored entry points for geologists, operations managers, and reviewers.
+            </li>
+          </ul>
+        </div>
       </li>
-      <li class="nav-item" data-view="view-exploration">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-        Exploration Intelligence & GIS
+
+      <!-- 1. Executive Overview -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-executive">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Executive Overview
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Metrics &amp; Numbers Guide</div>
+          <ul>
+            <li><strong>7,255 Priority A Cells:</strong> Top 5% high-prospectivity belt area (1 cell = 250 m &times; 250
+              m).</li>
+            <li><strong>17 Step-Out Zones:</strong> Unmined candidate areas (&ge;5 km away) with Medium confidence.</li>
+            <li><strong>22.0 L t Benchmark:</strong> MOIL FY26 annual goal (~1.83 L t/month even phasing).</li>
+            <li><strong>Action Feed:</strong> Transparent rule-based options for management consideration.</li>
+          </ul>
+        </div>
       </li>
-      <li class="nav-item" data-view="view-zones">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        Target Zones (Belt & Step-Out)
+
+      <!-- 2. Exploration Intelligence & GIS -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-exploration">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          Exploration Intelligence &amp; GIS
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Map &amp; Prediction Guide</div>
+          <ul>
+            <li><strong>Magenta Polygons:</strong> 17 Step-Out predicted zones (&ge;5 km from known mines).</li>
+            <li><strong>Cyan Grid:</strong> Priority A high-prospectivity belt (top 5% model score).</li>
+            <li><strong>Gold Pins:</strong> 67 verified USGS MRDS / MOIL localities (hover for name &amp; coordinates).
+            </li>
+            <li><strong>Click Any Feature:</strong> Inspects confidence tier, surface driver &amp; AOA domain.</li>
+          </ul>
+        </div>
       </li>
-      <li class="nav-item" data-view="view-production">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        Production & Shortfall Risk
+
+      <!-- 3. Target Zones -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-zones">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Target Zones (Belt &amp; Step-Out)
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Zone Ranking Guide</div>
+          <ul>
+            <li><strong>Area (km&sup2;):</strong> Connected 250 m cells grouped into actionable exploration blocks.</li>
+            <li><strong>Prospectivity %:</strong> Ensemble percentile from Sentinel-2 &amp; SRTM terrain (0–100%).</li>
+            <li><strong>Min Dist:</strong> Distance to nearest known deposit; &ge;5 km ensures true step-out discovery.
+            </li>
+            <li><strong>Main Driver:</strong> Dominant surface feature (e.g., smoothed iron ratio).</li>
+          </ul>
+        </div>
       </li>
-      <li class="nav-item" data-view="view-whatif">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        What-If Scenario Simulator
+
+      <!-- 4. Production & Shortfall Risk -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-production">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Production &amp; Shortfall Risk
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Goal vs Achieved Guide</div>
+          <ul>
+            <li><strong>Blue vs Slate Bars:</strong> Monthly achieved MOIL output vs 1.83 L t target goal.</li>
+            <li><strong>Red Gap Bars:</strong> Exact monthly shortfall tonnage below target.</li>
+            <li><strong>-14.5% Monsoon Dip:</strong> Real drop observed in Jul–Aug due to heavy rainfall.</li>
+            <li><strong>Mine Cluster Charts:</strong> Weekly goal vs achieved across Balaghat, Tirodi, Ukwa &amp;
+              Sitapatore.</li>
+          </ul>
+        </div>
       </li>
-      <li class="nav-item" data-view="view-explainability">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-        Model Explainability
+
+      <!-- 5. What-If Simulator -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-whatif">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          What-If Scenario Simulator
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Scenario Modeling Guide</div>
+          <ul>
+            <li><strong>Adjust Slider:</strong> Test 10%–50% downtime reduction or severe monsoon intensity.</li>
+            <li><strong>Risk Thresholds:</strong> &lt;5% shortfall = LOW, 5–15% = MEDIUM, &gt;15% = HIGH.</li>
+            <li><strong>Confidence Bounds:</strong> 95% estimated tonnage range around projected output.</li>
+          </ul>
+        </div>
       </li>
-      <li class="nav-item" data-view="view-methodology">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        Data & Methodology
+
+      <!-- 6. Model Explainability -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-explainability">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+            </path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          Model Explainability
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Interpretation Guide</div>
+          <ul>
+            <li><strong>AUC Drop:</strong> Larger drop when a feature is shuffled = higher predictive importance.</li>
+            <li><strong>iron_ratio_r5km:</strong> Strongest spectral predictor (red/blue surface ratio at 5 km).</li>
+            <li><strong>Driver Share %:</strong> Relative contribution of rainfall vs equipment downtime to risk.</li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- 7. Data & Methodology -->
+      <li class="nav-group">
+        <div class="nav-item" data-view="view-methodology">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Data &amp; Methodology
+        </div>
+        <div class="nav-guide">
+          <div class="nav-guide-title">Validation &amp; Provenance</div>
+          <ul>
+            <li><strong>REAL vs SIMULATED:</strong> Every dataset strictly carries its provenance class.</li>
+            <li><strong>Spatial Block CV:</strong> 10–40 km holdout blocks prevent inflated random-split scores.</li>
+            <li><strong>Zero Leakage:</strong> Weather &amp; production lags strictly use past-only windows.</li>
+          </ul>
+        </div>
       </li>
     </ul>
-
-    <div class="sidebar-footer">
-      <div><strong>BMS Institute of Technology & Management</strong></div>
-      <div style="color: #64748b; margin-top: 2px;">Dept. of Computer Science & Eng.</div>
-      <div style="color: #64748b; margin-top: 2px;">SIH 26009 | MOIL Ltd.</div>
-      <div style="margin-top: 6px; font-weight: 600; color: #38bdf8;">Balaghat District, MP (UTM 44N)</div>
-    </div>
   </aside>
 
-  <!-- Main Work Area -->
-  <div class="main-wrapper">
-    <header class="topbar">
-      <div class="topbar-title" id="page-title">Executive Decision Overview</div>
-      <div style="display: flex; gap: 12px; align-items: center;">
-        <span class="mode-badge" id="data-mode-badge">DATA CLASSIFICATION: VERIFIED MULTI-SOURCE</span>
+  <!-- 0. HOME / WELCOME LANDING PAGE -->
+  <div class="content-pane active" id="view-home">
+    <section class="hero-banner">
+      <h2>AI-Powered Manganese Reserve Identification &amp; Production Forecasting</h2>
+      <p>
+        An uncertainty-aware geospatial and operational intelligence platform for Balaghat District, Madhya Pradesh.
+        Combining Sentinel-2 satellite imagery, terrain modeling, and weather-calibrated forecasting to prioritize
+        mineral exploration targets and mitigate seasonal production shortfalls.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="navigateTo('view-exploration')">Launch GIS Prediction Map
+          &rarr;</button>
+        <button class="btn-hero-secondary" onclick="navigateTo('view-production')">View Goal vs Achieved
+          Production</button>
+        <button class="btn-hero-secondary" onclick="navigateTo('view-whatif')">Run What-If Simulator</button>
       </div>
-    </header>
+    </section>
 
-    <!-- 1. Executive Overview -->
-    <div class="content-pane active" id="view-executive">
-      <div class="notice-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+    <!-- Why Manganese Matters & Platform Goal -->
+    <div class="two-col-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Why Manganese Mining Matters</span>
+          <span class="badge badge-real">STRATEGIC CRITICAL MINERAL</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65;">
+          Manganese is irreplaceable in steel production—nearly <strong>90% of global manganese demand</strong> is
+          consumed as a deoxidizer and desulfurizer in steelmaking, and high-purity manganese is increasingly vital
+          for EV battery cathodes.
+          <strong>Balaghat District (Madhya Pradesh)</strong> hosts India's richest manganese belt (Bharweli, Tirodi,
+          Ukwa, and Sitapatore mines operated by MOIL Ltd.), yet faces two intertwined challenges: identifying viable
+          new exploration zones beyond maturing pits and preventing monsoon-induced output drops.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Core Goal of ManganSight</span>
+          <span class="badge badge-model">INTEGRATED DECISION SYSTEM</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65;">
+          ManganSight unifies <strong>upstream mineral prospectivity</strong> with <strong>downstream production risk
+            management</strong> in one offline-ready platform.
+          Instead of treating satellite imagery as a black-box ore detector, it uses spatial block validation and
+          uncertainty tiers to rank surface exploration zones honestly—while pairing company-wide MOIL output with
+          ERA5-Land rainfall data to forecast shortfall risk and test mitigation strategies.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 Project Objectives Showcase (Aligned with Review Slide) -->
+    <div class="card" style="padding-bottom: 12px;">
+      <div class="card-title">
+        <span>Project Objectives &amp; Live System Implementation</span>
+        <span class="badge badge-derived">ALL 3 OBJECTIVES VERIFIED</span>
+      </div>
+
+      <div class="objectives-stack">
+        <div class="objective-card obj-1">
+          <div class="obj-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="obj-content">
+            <h3>Objective 1 &mdash; Manganese Reserve Identification (Exploration Prospectivity)</h3>
+            <p>Identify and map areas with high manganese-mineralization potential using Sentinel-2 multi-spectral
+              satellite imagery, SRTM terrain data, USGS MRDS records, and a spatially cross-validated 18-model AI/ML
+              ensemble across 149,510 grid cells. <em>(Supports exploration prioritization; requires field
+                verification.)</em></p>
+            <span class="obj-meta">Implemented: 7,255 Priority A cells &bull; 17 Step-Out Prediction Zones (&ge;5 km
+              from known mines)</span>
+          </div>
+          <button class="btn" onclick="navigateTo('view-exploration')">Open GIS Map</button>
+        </div>
+
+        <div class="objective-card obj-2">
+          <div class="obj-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <div class="obj-content">
+            <h3>Objective 2 &mdash; Production Shortfall Risk Assessment and Mitigation</h3>
+            <p>Assess production shortfall risk against targets (19.07 L t achieved vs 22.00 L t FY26 goal), identify
+              contributing weather &amp; downtime drivers (such as the -14.5% July–August monsoon dip), and evaluate
+              corrective actions through counterfactual scenario-based simulation.</p>
+            <span class="obj-meta">Implemented: Goal vs Achieved Tracking &bull; 12-Week Forecast &bull; 5-Scenario
+              What-If Simulator</span>
+          </div>
+          <button class="btn" onclick="navigateTo('view-production')">Inspect Production</button>
+        </div>
+
+        <div class="objective-card obj-3">
+          <div class="obj-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </div>
+          <div class="obj-content">
+            <h3>Objective 3 &mdash; AI-Based Decision Support</h3>
+            <p>Provide transparent, evidence-linked recommendations and an interactive multi-view GIS dashboard with
+              feature explainability and strict REAL / SIMULATED / MODEL_OUTPUT provenance tags to guide exploration,
+              production planning, and resource utilization.</p>
+            <span class="obj-meta">Implemented: Rule-Based Decision Engine &bull; Permutation Explainability &bull; 7
+              Analytical Views</span>
+          </div>
+          <button class="btn" onclick="navigateTo('view-executive')">Open Decision Hub</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stakeholder Guide for Different Users -->
+    <div class="role-grid">
+      <div class="role-card">
         <div>
-          <strong>Operational & Scientific Scope:</strong> ManganSight provides mineral prospectivity ranking and production shortfall forecasting based on empirical satellite surface reflectance (Sentinel-2), topographic modeling (SRTM), and meteorological reanalysis (ERA5-Land). Predictions represent statistical exploration prioritization and scenario estimations, requiring field geological ground truthing.
+          <h4>For Exploration Geologists</h4>
+          <p>Inspect the 17 untested Step-Out Zones (&ge;5 km from active pits) on high-resolution satellite imagery,
+            view per-cell spectral evidence traces, and filter targets by confidence tier.</p>
+        </div>
+        <button class="btn-chip" onclick="navigateTo('view-zones')">View 17 Step-Out Zones &rarr;</button>
+      </div>
+      <div class="role-card">
+        <div>
+          <h4>For Mine Operations Planners</h4>
+          <p>Compare achieved output vs planned goals across Balaghat, Tirodi, Ukwa, and Sitapatore mines, monitor
+            monsoon risk, and test equipment reliability scenarios.</p>
+        </div>
+        <button class="btn-chip" onclick="navigateTo('view-whatif')">Simulate Scenarios &rarr;</button>
+      </div>
+      <div class="role-card">
+        <div>
+          <h4>For Authorities &amp; Reviewers</h4>
+          <p>Verify scientific integrity: spatial block cross-validation scores, model feature attribution, dataset
+            provenance registry, and transparent system limitations.</p>
+        </div>
+        <button class="btn-chip" onclick="navigateTo('view-methodology')">Audit Methodology &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. EXECUTIVE OVERVIEW -->
+  <div class="content-pane" id="view-executive">
+    <div class="notice-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div>
+        <strong>Decision-Support Scope:</strong> ManganSight ranks surface mineral prospectivity and estimates
+        production shortfall risk from satellite reflectance (Sentinel-2), terrain (SRTM), and meteorological
+        reanalysis (ERA5-Land). It supports exploration &amp; operational planning without claiming direct subsurface
+        ore detection.
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Priority A Exploration Cells</div>
+        <div class="kpi-value" style="color: #1d4ed8;">7,255</div>
+        <div class="kpi-desc">Top 5% prospectivity + proximity band (Stability index: 0.88)</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Step-Out Candidate Zones</div>
+        <div class="kpi-value" style="color: #7c3aed;">17 Zones</div>
+        <div class="kpi-desc">1,895 unmined cells (~119 km&sup2;), strictly &ge; 5 km from known records</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Current Cluster Shortfall Risk</div>
+        <div class="kpi-value" id="kpi-risk-val" style="color: #d97706;">MEDIUM</div>
+        <div class="kpi-desc" id="kpi-risk-desc">Associated with seasonal precipitation &amp; equipment downtime</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">FY26 MOIL Goal vs Achieved</div>
+        <div class="kpi-value" style="color: #059669;">19.07 / 22.0 L t</div>
+        <div class="kpi-desc">86.7% of annual goal achieved (-13.3% gap across FY26)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Active Decision-Support Recommendations</span>
+        <span class="badge badge-model">EVIDENCE-LINKED RULES</span>
+      </div>
+      <div id="executive-recommendations-list"></div>
+    </div>
+  </div>
+
+  <!-- 2. EXPLORATION INTELLIGENCE & GIS SPATIAL MAP -->
+  <div class="content-pane" id="view-exploration">
+    <div class="card" style="padding: 16px 20px; margin-bottom: 16px;">
+      <div class="map-toolbar">
+        <div class="map-quick-btns">
+          <button class="btn-chip" onclick="zoomToDistrict()">Reset Balaghat View</button>
+          <button class="btn-chip" onclick="zoomToTopStepout()"
+            style="border-color: #d8b4fe; color: #7e22ce; background: #faf5ff;">Zoom to Top Prediction (Zone
+            #1)</button>
+          <button class="btn-chip" onclick="zoomToPoint(21.8161, 80.1837, 12)">Bharweli / Balaghat Mine</button>
+          <button class="btn-chip" onclick="zoomToPoint(21.6828, 79.7504, 12)">Tirodi Mine Belt</button>
+        </div>
+        <div class="map-search-box">
+          <input type="text" id="map-search-input" placeholder="Search mine, village, or zone #..." />
+          <button class="btn" style="padding: 7px 14px; font-size: 0.8rem;" id="btn-map-search">Locate</button>
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Priority A Exploration Cells</div>
-          <div class="kpi-value" style="color: #2563eb;">7,255</div>
-          <div class="kpi-desc">Top 5% high prospectivity + proximity band (Stability index: 0.88)</div>
-        </div>
-        <div class="kpi-card purple">
-          <div class="kpi-label">Step-Out Candidate Targets</div>
-          <div class="kpi-value" style="color: #7c3aed;">17 Zones</div>
-          <div class="kpi-desc">1,905 unmined cells (119 km²), strictly &ge; 5 km from known records</div>
-        </div>
-        <div class="kpi-card gold">
-          <div class="kpi-label">Operational Shortfall Risk</div>
-          <div class="kpi-value" id="kpi-risk-val" style="color: #d97706;">MEDIUM</div>
-          <div class="kpi-desc" id="kpi-risk-desc">Associated with seasonal precipitation and maintenance scheduling</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-label">FY26 Production Benchmark</div>
-          <div class="kpi-value" style="color: #059669;">22.0 L tonnes</div>
-          <div class="kpi-desc">Targeted MOIL annual output (1.83 L tonnes/month nominal phasing)</div>
-        </div>
+      <div
+        style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border-card);">
+        <span style="font-size: 0.83rem; font-weight: 700; color: var(--text-primary);">Map Layers:</span>
+        <label
+          style="font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="checkbox" id="layer-boundary" checked> District Boundary
+        </label>
+        <label
+          style="font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #b45309;">
+          <input type="checkbox" id="layer-records" checked> Known Mines &amp; Deposits (67)
+        </label>
+        <label
+          style="font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #a21caf;">
+          <input type="checkbox" id="layer-stepout" checked> Step-Out Prediction Zones (17)
+        </label>
+        <label
+          style="font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #0891b2;">
+          <input type="checkbox" id="layer-priority" checked> Priority A Predictions (Top 5%)
+        </label>
+        <label
+          style="font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #059669;">
+          <input type="checkbox" id="layer-priority-b"> Priority B Buffer (Next 15%)
+        </label>
       </div>
+    </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Active Decision-Support Recommendations</span>
-          <span class="badge badge-model">EVIDENCE-LINKED RULES</span>
+    <div class="map-wrapper">
+      <div id="map-container"></div>
+      <div class="live-coord-box" id="map-coord-display">Cursor: 21.8500&deg; N, 80.1800&deg; E</div>
+
+      <!-- Floating GIS Map Legend -->
+      <div class="map-legend">
+        <div class="map-legend-title">GIS Map Legend</div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-boundary"></span>
+          <span><strong>Balaghat Boundary</strong> (District extent)</span>
         </div>
-        <div id="executive-recommendations-list">
-          <!-- Populated by JS -->
+        <div class="legend-item">
+          <span class="legend-swatch swatch-mine"></span>
+          <span><strong>Known Mines / Deposits</strong> (USGS MRDS)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-stepout"></span>
+          <span><strong>Step-Out Predictions</strong> (17 zones, &ge;5 km)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-priority-a"></span>
+          <span><strong>Priority A Prediction</strong> (Top 5% belt)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-priority-b"></span>
+          <span><strong>Priority B Buffer</strong> (Next 15% tier)</span>
         </div>
       </div>
     </div>
 
-    <!-- 2. Exploration Intelligence & GIS Map -->
-    <div class="content-pane" id="view-exploration">
-      <div class="card" style="padding: 14px 20px; margin-bottom: 16px;">
-        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-          <span style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">Interactive GIS Layers:</span>
-          <label style="font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer;">
-            <input type="checkbox" id="layer-boundary" checked> Balaghat District Boundary
-          </label>
-          <label style="font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #b45309;">
-            <input type="checkbox" id="layer-records" checked> Known Deposits & Mines (USGS MRDS)
-          </label>
-          <label style="font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #7c3aed;">
-            <input type="checkbox" id="layer-stepout" checked> Step-Out Targets (&ge; 5 km)
-          </label>
-          <label style="font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #2563eb;">
-            <input type="checkbox" id="layer-priority" checked> Priority A Prospectivity Grid
-          </label>
-        </div>
+    <div id="cell-trace-panel" class="card" style="margin-top: 18px; display: none;">
+      <div class="card-title">
+        <span>Inspected Location: Evidence &amp; Feature Trace</span>
+        <span class="badge badge-model">SPATIAL EVIDENCE</span>
       </div>
+      <div id="cell-trace-body"></div>
+    </div>
+  </div>
 
-      <div class="map-wrapper">
-        <div id="map-container"></div>
-        <div class="live-coord-box" id="map-coord-display">Cursor: 21.8500° N, 80.1800° E</div>
+  <!-- 3. TARGET ZONES -->
+  <div class="content-pane" id="view-zones">
+    <div class="card">
+      <div class="card-title">
+        <span>Step-Out Candidate Prediction Zones (Untested Targets &ge; 5 km from Known Mines)</span>
+        <span class="badge badge-model">FEATURES-ONLY ENSEMBLE</span>
       </div>
-
-      <div id="cell-trace-panel" class="card" style="margin-top: 18px; display: none;">
-        <div class="card-title">Inspected Location: Evidence & Feature Trace</div>
-        <div id="cell-trace-body"></div>
+      <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 14px;">
+        Isolated without proximity bias so genuine unmined prospects stand out. Click <strong>Locate on Map</strong>
+        on any row to jump directly to its predicted footprint.
+      </p>
+      <div style="overflow-x: auto;">
+        <table class="data-table" id="stepout-table">
+          <thead>
+            <tr>
+              <th>Zone Rank</th>
+              <th>Area (km&sup2;)</th>
+              <th>Centroid Coordinates</th>
+              <th>Prospectivity</th>
+              <th>Min Dist to Mine</th>
+              <th>Primary Spectral Driver</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- 3. Target Zones -->
-    <div class="content-pane" id="view-zones">
+    <div class="card">
+      <div class="card-title">
+        <span>Known Belt Delineated Zones (Brownfield Extensions)</span>
+        <span class="badge badge-derived">DELINEATED BELT</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="data-table" id="known-zones-table">
+          <thead>
+            <tr>
+              <th>Zone ID</th>
+              <th>Surface Area (km&sup2;)</th>
+              <th>Verified Deposits</th>
+              <th>Mean Priority</th>
+              <th>Stability Index</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PRODUCTION & SHORTFALL RISK -->
+  <div class="content-pane" id="view-production">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">FY26 Goal vs Achieved</div>
+        <div class="kpi-value">19.07 / 22.00 L t</div>
+        <div class="kpi-desc">Achieved 86.7% of reported FY26 annual goal (-2.93 L t shortfall)</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Monsoon Production Dip (Jul–Aug)</div>
+        <div class="kpi-value" style="color: #dc2626;">-14.5%</div>
+        <div class="kpi-desc">1.45 L t/mo in Jul–Aug vs 1.70 L t/mo in May–Jun (heavy rain)</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Peak Monthly Shortfall</div>
+        <div class="kpi-value" style="color: #d97706;">20.9%</div>
+        <div class="kpi-desc">July &amp; August 2025 vs 1.83 L t evenly phased monthly target</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Balaghat Cluster Mines</div>
+        <div class="kpi-value" style="color: #059669;">4 Mines</div>
+        <div class="kpi-desc">Balaghat (Bharweli), Tirodi, Ukwa, Sitapatore operational models</div>
+      </div>
+    </div>
+
+    <div class="two-col-grid">
       <div class="card">
         <div class="card-title">
-          <span>Step-Out Candidate Exploration Zones (Untested Targets &ge; 5 km from Known Deposits)</span>
-          <span class="badge badge-model">FEATURE ENSEMBLE</span>
+          <span>Monthly Goal vs Achieved Output &amp; Shortfall Gap (MOIL)</span>
+          <span class="badge badge-real">REAL DATA</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+          Compares reported monthly tonnage against evenly phased monthly target (22.00 &divide; 12 = 1.83 L t). Red
+          bars show exact monthly shortfall gap.
+        </p>
+        <canvas id="chart-production-real" height="140"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Annual Fiscal Year: Achieved vs Target Goal</span>
+          <span class="badge badge-real">OFFICIAL TOTALS</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+          FY2024-25 actual (18.02 L t) and FY2025-26 actual (19.07 L t) compared against the 22.00 L t target goal.
+        </p>
+        <canvas id="chart-production-fy" height="140"></canvas>
+      </div>
+    </div>
+
+    <div class="two-col-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Mine-Wise Weekly Goal vs Achieved (Balaghat Cluster)</span>
+          <span class="badge badge-sim">SIMULATED TELEMETRY</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+          Average weekly planned goal vs achieved production across the 4 Balaghat district mines (calibrated to
+          monsoon sensitivity).
+        </p>
+        <canvas id="chart-production-mines" height="135"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>12-Week Forward Forecast vs Planned Baseline</span>
+          <span class="badge badge-model">TIME-SERIES FORECAST</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+          Rolling cluster forecast with 94%–106% uncertainty bounds compared against planned weekly capacity baseline.
+        </p>
+        <canvas id="chart-production-forecast" height="135"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. WHAT-IF SCENARIO SIMULATOR -->
+  <div class="content-pane" id="view-whatif">
+    <div class="card">
+      <div class="card-title">
+        <span>Operational Counterfactual What-If Simulator</span>
+        <span class="badge badge-sim">SCENARIO ENGINE</span>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 18px;">
+        Adjust scenario type and magnitude to evaluate how reliability programs, maintenance shifts, or extreme
+        monsoon events alter weekly output and shortfall risk.
+      </p>
+
+      <div class="sim-controls">
+        <div class="form-group">
+          <label for="scenario-select">Operational Intervention / Risk Scenario:</label>
+          <select id="scenario-select">
+            <option value="current_conditions">Current Conditions (Standard Baseline)</option>
+            <option value="downtime_reduced">Equipment Reliability Program (Reduce Unplanned Downtime)</option>
+            <option value="maintenance_rescheduled">Monsoon Maintenance Rescheduling (Dry-Window Shift)</option>
+            <option value="higher_rainfall">Severe Monsoon Anomaly (Increased Rainfall Intensity)</option>
+            <option value="alternative_schedule">Integrated Staggered Fleet Schedule</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="scenario-magnitude">Intervention / Anomaly Magnitude: <strong
+              id="magnitude-label">25%</strong></label>
+          <input type="range" id="scenario-magnitude" min="5" max="60" step="5" value="25">
+        </div>
+        <div class="form-group">
+          <button class="btn" id="btn-run-scenario">Simulate Operational Impact</button>
+        </div>
+      </div>
+
+      <div id="scenario-results-card"
+        style="background-color: #f8fafc; border: 1px solid var(--border-card); border-radius: 10px; padding: 20px;">
+        <h4 id="scenario-title" style="margin-bottom: 6px; color: var(--brand-primary); font-size: 1.05rem;">CURRENT
+          CONDITIONS</h4>
+        <p id="scenario-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 18px;"></p>
+
+        <div class="kpi-grid" style="margin-bottom: 20px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Scenario Output</div>
+            <div class="kpi-value" id="sc-val-prod" style="font-size: 1.55rem;">-- t</div>
+            <div class="kpi-desc" id="sc-val-change">--</div>
+          </div>
+          <div class="kpi-card gold">
+            <div class="kpi-label">Shortfall vs Goal</div>
+            <div class="kpi-value" id="sc-val-shortfall" style="font-size: 1.55rem;">-- %</div>
+            <div class="kpi-desc" id="sc-val-amt">-- t shortfall</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Risk Category</div>
+            <div class="kpi-value" id="sc-val-risk" style="font-size: 1.55rem;">--</div>
+            <div class="kpi-desc">&lt;5% Low, 5–15% Med, &gt;15% High</div>
+          </div>
+          <div class="kpi-card purple">
+            <div class="kpi-label">95% Uncertainty Range</div>
+            <div class="kpi-value" id="sc-val-bounds"
+              style="font-size: 1.02rem; line-height: 2.1rem; color: var(--text-secondary);">[-- , --]</div>
+            <div class="kpi-desc">Model-based scenario estimate</div>
+          </div>
+        </div>
+
+        <canvas id="chart-scenario-compare" height="70"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MODEL EXPLAINABILITY -->
+  <div class="content-pane" id="view-explainability">
+    <div class="notice-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div>
+        <strong>Explainability Standard:</strong> Feature importances represent statistical associations ("associated
+        with") validated under spatial holdouts, not direct physical causation.
+      </div>
+    </div>
+
+    <div class="two-col-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Exploration: Permutation Importance (Spatial CV)</span>
+          <span class="badge badge-model">20 KM BLOCK CV</span>
         </div>
         <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
-          Ranked strictly by satellite multi-spectral and terrain prospectivity ensemble under Medium confidence tier without proximity bias. Ideal candidates for regional non-invasive field investigation.
+          Drop in belt-AUC when each feature is randomly permuted across held-out 20 km spatial blocks.
         </p>
-        <div style="overflow-x: auto;">
-          <table class="data-table" id="stepout-table">
-            <thead>
-              <tr>
-                <th>Target ID</th>
-                <th>Area (km²)</th>
-                <th>Centroid (Latitude, Longitude)</th>
-                <th>Ensemble Prospectivity</th>
-                <th>Min Dist to Active Mine</th>
-                <th>Primary Spectral Driver</th>
-                <th>Methodological Note</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
+        <canvas id="chart-explain-exploration" height="170"></canvas>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Known Belt Delineated Zones (Brownfield Extensions)</span>
-          <span class="badge badge-derived">DELINEATED REGIONS</span>
+          <span>Production: Shortfall Risk Driver Attribution</span>
+          <span class="badge badge-sim">RISK DECOMPOSITION</span>
         </div>
-        <div style="overflow-x: auto;">
-          <table class="data-table" id="known-zones-table">
-            <thead>
-              <tr>
-                <th>Zone ID</th>
-                <th>Surface Area (km²)</th>
-                <th>Verified Deposits</th>
-                <th>Mean Priority Percentile</th>
-                <th>Model Stability Index</th>
-                <th>Geographic Classification</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Production & Shortfall Risk -->
-    <div class="content-pane" id="view-production">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">FY26 Cumulative Reported Actual</div>
-          <div class="kpi-value">19.07 L tonnes</div>
-          <div class="kpi-desc">Reported company-wide output (13.3% below 22.0 L t target)</div>
-        </div>
-        <div class="kpi-card" style="border-top-color: #dc2626;">
-          <div class="kpi-label">Empirical Monsoon Dip (Jul–Aug)</div>
-          <div class="kpi-value" style="color: #dc2626;">-14.5%</div>
-          <div class="kpi-desc">Observed drop below pre-monsoon baseline driven by heavy rainfall</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-label">Active Mines Analyzed</div>
-          <div class="kpi-value" style="color: #059669;">4 Operations</div>
-          <div class="kpi-desc">Balaghat (Bharweli), Tirodi, Ukwa, Sitapatore</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>Reported MOIL Monthly Production vs Evenly Phased Target Benchmark</span>
-          <span class="badge badge-real">OFFICIAL PRESS DISCLOSURES</span>
-        </div>
-        <canvas id="chart-production-real" height="85"></canvas>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>12-Week Forward Operational Forecast vs Nominal Capacity (Balaghat Cluster)</span>
-          <span class="badge badge-sim">TIME-SERIES FORECAST</span>
-        </div>
-        <canvas id="chart-production-forecast" height="85"></canvas>
-      </div>
-    </div>
-
-    <!-- 5. What-If Scenario Simulator -->
-    <div class="content-pane" id="view-whatif">
-      <div class="card">
-        <div class="card-title">
-          <span>Operational Counterfactual Scenario Simulator</span>
-          <span class="badge badge-sim">SCENARIO ENGINE</span>
-        </div>
-        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px;">
-          Simulate operational interventions to mitigate seasonal shortfall risk. All scenario results reflect empirical parameter calibrations.
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
+          Relative operational risk attribution across heavy rainfall, equipment downtime, soil saturation, and
+          maintenance.
         </p>
+        <canvas id="chart-explain-production" height="170"></canvas>
+      </div>
+    </div>
+  </div>
 
-        <div class="sim-controls">
-          <div class="form-group">
-            <label for="scenario-select">Select Operational Scenario:</label>
-            <select id="scenario-select">
-              <option value="current_conditions">Current Conditions (Standard Baseline Forecast)</option>
-              <option value="downtime_reduced">Equipment Reliability Program (-25% Unplanned Breakdown)</option>
-              <option value="maintenance_rescheduled">Monsoon Maintenance Rescheduling (Shift Heavy Servicing)</option>
-              <option value="higher_rainfall">Severe Rainfall Anomaly (+30% Extreme Precipitation Event)</option>
-              <option value="alternative_schedule">Integrated Staggered Production Schedule</option>
-            </select>
-          </div>
-          <div class="form-group" style="justify-content: flex-end;">
-            <button class="btn" id="btn-run-scenario">Simulate Operational Impact</button>
-          </div>
-        </div>
-
-        <div id="scenario-results-card" style="background-color: #f8fafc; border: 1px solid var(--border-card); border-radius: 8px; padding: 20px;">
-          <h4 id="scenario-title" style="margin-bottom: 6px; color: var(--brand-primary); font-size: 1.05rem;">CURRENT CONDITIONS</h4>
-          <p id="scenario-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 18px;"></p>
-          
-          <div class="kpi-grid" style="margin-bottom: 0;">
-            <div class="kpi-card">
-              <div class="kpi-label">Estimated Output</div>
-              <div class="kpi-value" id="sc-val-prod" style="font-size: 1.6rem;">-- tonnes</div>
-              <div class="kpi-desc" id="sc-val-change">--</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Projected Shortfall</div>
-              <div class="kpi-value" id="sc-val-shortfall" style="font-size: 1.6rem;">-- %</div>
-              <div class="kpi-desc" id="sc-val-amt">-- tonnes</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Risk Category</div>
-              <div class="kpi-value" id="sc-val-risk" style="font-size: 1.6rem;">--</div>
-              <div class="kpi-desc">&lt;5% Low, 5–15% Medium, &gt;15% High</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Confidence Bounds (95%)</div>
-              <div class="kpi-value" id="sc-val-bounds" style="font-size: 1.05rem; line-height: 2.2rem; color: var(--text-secondary);">[-- , --]</div>
-              <div class="kpi-desc">Scenario-based model estimate</div>
-            </div>
-          </div>
-        </div>
+  <!-- 7. DATA & METHODOLOGY -->
+  <div class="content-pane" id="view-methodology">
+    <div class="card">
+      <div class="card-title">
+        <span>Verified Dataset Registry &amp; Provenance</span>
+        <span class="badge badge-real">AUDITED SOURCES</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="data-table" id="registry-table">
+          <thead>
+            <tr>
+              <th>Dataset ID</th>
+              <th>Dataset Name</th>
+              <th>Source &amp; Publisher</th>
+              <th>Resolution</th>
+              <th>Data Class</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- 6. Model Explainability -->
-    <div class="content-pane" id="view-explainability">
-      <div class="notice-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+    <div class="card">
+      <div class="card-title">Scientific Principles &amp; Validation Architecture</div>
+      <div style="font-size: 0.86rem; line-height: 1.65; color: var(--text-secondary);">
+        <p><strong>1. Spatial Block Cross-Validation:</strong> Random cross-validation inflates prospectivity metrics
+          (0.75–0.81 AUC) due to spatial autocorrelation. Using 10–40 km spatial blocks measures true out-of-area
+          generalization (0.62–0.66 belt-AUC).</p>
+        <p style="margin-top: 10px;"><strong>2. Presence-Background Learning:</strong> Unrecorded cells are treated as
+          background rather than confirmed barren rock.</p>
+        <p style="margin-top: 10px;"><strong>3. Step-Out Target Isolation:</strong> Priority A zones track proximity
+          to known pits; Step-Out Zones isolate cells &ge; 5 km away under Medium confidence to surface genuine
+          unmined exploration candidates.</p>
+        <p style="margin-top: 10px;"><strong>4. Leakage-Free Time-Series Modeling:</strong> Production lag features
+          strictly use backward rolling windows (1, 7, 30, and 90 days) with automated zero-leakage verification.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Graph Lightbox Modal -->
+  <div class="chart-modal-overlay" id="chart-fullscreen-modal" aria-hidden="true">
+    <div class="chart-modal-card">
+      <div class="chart-modal-header">
         <div>
-          <strong>Interpretation Standard:</strong> Feature rankings describe empirical statistical associations ("associated with"), not direct physical causation.
+          <div class="chart-modal-title" id="chart-modal-title">Chart Detail</div>
+          <div class="chart-modal-subtitle" id="chart-modal-subtitle"></div>
+        </div>
+        <div class="chart-modal-close" id="chart-modal-close" title="Close (Esc)" role="button" tabindex="0" aria-label="Close fullscreen chart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </div>
       </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px;">
-        <div class="card">
-          <div class="card-title">
-            <span>Exploration: Permutation Feature Importance</span>
-            <span class="badge badge-model">SPATIAL BLOCK CV (20 km)</span>
-          </div>
-          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
-            Metric drop in held-out spatial block belt-AUC when features are randomly permuted.
-          </p>
-          <canvas id="chart-explain-exploration" height="170"></canvas>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Production: Shortfall Driver Attribution</span>
-            <span class="badge badge-sim">DECOMPOSITION</span>
-          </div>
-          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
-            Decomposition of operational risk during high-vulnerability seasonal periods.
-          </p>
-          <canvas id="chart-explain-production" height="170"></canvas>
-        </div>
+      <div class="chart-modal-body">
+        <canvas id="chart-modal-canvas"></canvas>
       </div>
     </div>
-
-    <!-- 7. Data & Methodology -->
-    <div class="content-pane" id="view-methodology">
-      <div class="card">
-        <div class="card-title">
-          <span>Dataset Registry & Provenance</span>
-          <span class="badge badge-real">VERIFIED REPOSITORIES</span>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="data-table" id="registry-table">
-            <thead>
-              <tr>
-                <th>Dataset ID</th>
-                <th>Dataset Name</th>
-                <th>Source & Publisher</th>
-                <th>Spatial / Temporal Scale</th>
-                <th>Classification</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Scientific Principles & Spatial Modeling Standards</div>
-        <div style="font-size: 0.86rem; line-height: 1.65; color: var(--text-secondary);">
-          <p><strong>1. Spatial Block Cross-Validation:</strong> Standard random cross-validation artificially inflates spatial prospectivity metrics (AUC 0.75–0.81) because neighbouring grid cells share spatial autocorrelation. By utilizing 10 km to 40 km spatial block validation, held-out generalization was rigorously measured (true regional skill: 0.62–0.66 AUC).</p>
-          <p style="margin-top: 10px;"><strong>2. Presence-Background Formulation:</strong> In mineral exploration, unrecorded locations cannot be assumed as zero-mineral barren rock. Grid cells without documented occurrences are treated as background samples under a presence-background learning framework.</p>
-          <p style="margin-top: 10px;"><strong>3. Separation of Known Belt vs Step-Out Targets:</strong> Standard priority maps correlate heavily with proximity to existing operational pits. To provide discovery value, step-out targets were explicitly isolated (&ge; 5 km from all known records under Medium confidence), yielding 17 distinct exploration zones driven by surface iron-ratio reflectance.</p>
-          <p style="margin-top: 10px;"><strong>4. Leakage-Free Temporal Modeling:</strong> Operational production forecasting features are constructed strictly using backward-looking windows (1, 7, 30, and 90-day lags) to guarantee zero temporal data leakage.</p>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <!-- Application JS -->
   <script src="app.js"></script>
 </body>
+
 </html>
